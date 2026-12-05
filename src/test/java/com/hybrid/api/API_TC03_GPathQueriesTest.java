@@ -28,8 +28,8 @@ public class API_TC03_GPathQueriesTest {
         Response response= PetEndpoints.findPetsByStatus("available");
         Assert.assertEquals(response.getStatusCode(), 200);
         JsonPath jp=response.jsonPath();
-        Long minId=jp.get("min{it.id}.id");
-        Long maxId=jp.get("max{it.id}.id");
+        long minId = ((Number) jp.get("min { it.id }.id")).longValue();
+        long maxId = ((Number) jp.get("max { it.id }.id")).longValue();
         List<String> petSummaries = jp.getList("collect { it.id + ' - ' + it.status }");
     }
 }

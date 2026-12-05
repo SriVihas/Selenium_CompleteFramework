@@ -21,7 +21,8 @@ public class BaseTest {
     @Parameters("browser")
     public void setup(@Optional("chrome") String browser) {
         String browserName = System.getProperty("browser", browser).toLowerCase(); //"browser" Name of the JVM system property that we look for (e.g., -Dbrowser=edge)
-        boolean isHeadless = Boolean.parseBoolean(System.getProperty("headless", "false"));
+        boolean isHeadless = Boolean.parseBoolean(System.getProperty("headless", "false"))
+                || "true".equalsIgnoreCase(System.getenv("CI"));
         switch (browserName) {
             case "firefox":
                 FirefoxOptions firefoxOptions=new FirefoxOptions();
@@ -39,8 +40,12 @@ public class BaseTest {
             default:
                 ChromeOptions chromeOptions = new ChromeOptions();
                 if (isHeadless) {
-                    chromeOptions.addArguments("--headless=new", "--no-sandbox", "--disable-dev-shm-usage", "--window-size=1920,1080");
+                    chromeOptions.addArguments("--headless=new");
+                    chromeOptions.addArguments("--no-sandbox");
+                    chromeOptions.addArguments("--disable-dev-shm-usage");
+                    chromeOptions.addArguments("--window-size=1920,1080");
                 }
+                driver = new ChromeDriver(chromeOptions);
                 driver = new ChromeDriver(chromeOptions);
                 break;
         }
