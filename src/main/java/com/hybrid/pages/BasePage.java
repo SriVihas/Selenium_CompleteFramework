@@ -1,4 +1,4 @@
-package com.hybrid.base;
+package com.hybrid.pages;
 
 import org.openqa.selenium.*;
 import org.openqa.selenium.support.ui.ExpectedConditions;

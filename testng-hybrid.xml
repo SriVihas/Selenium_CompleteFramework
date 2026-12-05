@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="Hybrid UI and API Master Suite" parallel="tests" thread-count="2" verbose="1">
+
+    <listeners>
+        <listener class-name="com.hybrid.utils.TestListener"/>
+    </listeners>
+
+    <parameter name="browser" value="chrome"/>
+
+    <test name="UI Regression Suite">
+        <packages>
+            <package name="com.hybrid.ui"/>
+        </packages>
+    </test>
+
+    <test name="API Regression Suite">
+        <packages>
+            <package name="com.hybrid.api"/>
+        </packages>
+    </test>
+
+</suite>
