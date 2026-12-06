@@ -1,6 +1,7 @@
 package com.hybrid.base;
 
 import com.hybrid.config.Routes;
+import com.hybrid.utils.DriverManager;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.chrome.ChromeOptions;
@@ -52,12 +53,14 @@ public class BaseTest {
         driver.manage().window().maximize();
         driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
         driver.get(Routes.UI_BASE_URL);
+        DriverManager.setDriver(driver);
     }
 
     @AfterMethod
     public void tearDown(){
         if (driver != null) {
             driver.quit();
+            DriverManager.unload();
         }
     }
 }

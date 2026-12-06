@@ -1,0 +1,26 @@
+[
+  {
+    "username": "standard_user",
+    "password": "secret_sauce",
+    "expectedType": "success",
+    "expectedValue": "/inventory.html"
+  },
+  {
+    "username": "locked_out_user",
+    "password": "secret_sauce",
+    "expectedType": "error",
+    "expectedValue": "Sorry, this user has been locked out."
+  },
+  {
+    "username": "standard_user",
+    "password": "wrong_password",
+    "expectedType": "error",
+    "expectedValue": "Username and password do not match"
+  },
+  {
+    "username": "",
+    "password": "secret_sauce",
+    "expectedType": "error",
+    "expectedValue": "Username is required"
+  }
+]

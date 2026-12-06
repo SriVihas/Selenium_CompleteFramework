@@ -5,6 +5,9 @@ import com.aventstack.extentreports.Status;
 import org.testng.ITestContext;
 import org.testng.ITestListener;
 import org.testng.ITestResult;
+import org.openqa.selenium.OutputType;
+import org.openqa.selenium.TakesScreenshot;
+import org.openqa.selenium.WebDriver;
 
 public class TestListener implements ITestListener{
     private static final ExtentReports extent = ExtentReportManager.getInstance();
@@ -34,6 +37,11 @@ public class TestListener implements ITestListener{
     public void onTestFailure(ITestResult result) {
         testThread.get().log(Status.FAIL, "Test Failed");
         testThread.get().fail(result.getThrowable());
+        WebDriver driver = DriverManager.getDriver();
+        if(driver!=null){
+            String scrnshot=((TakesScreenshot)driver).getScreenshotAs(OutputType.BASE64);
+            testThread.get().addScreenCaptureFromBase64String(scrnshot,"Failure screenshot");
+        }
     }
     @Override
     public void onTestSkipped(ITestResult result) {
