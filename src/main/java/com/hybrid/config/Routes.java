@@ -9,4 +9,10 @@ public class Routes {
     public static final String GET_PET=API_BASE_URL+"/pet/{petId}";
     public static final String  UPDATE_PET=API_BASE_URL+"/pet";
     public static final String DELETE_PET=API_BASE_URL+"/pet/{petId}";
+
+    // Store / Order Endpoints
+    public static final String GET_INVENTORY = API_BASE_URL + "/store/inventory";
+    public static final String PLACE_ORDER   = API_BASE_URL + "/store/order";
+    public static final String GET_ORDER     = API_BASE_URL + "/store/order/{orderId}";
+    public static final String DELETE_ORDER  = API_BASE_URL + "/store/order/{orderId}";
 }
